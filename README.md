@@ -52,7 +52,7 @@ task-management-backend/
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/task-management-backend.git
+git clone https://github.com/sarakh19/task-management-backend.git
 cd task-management-backend
 npm install
 ```
@@ -188,8 +188,9 @@ This project was built with help from **Claude AI** (Anthropic), used through Cl
 
 The verification results listed above come from commands that were actually executed while the project was being built.
 
-<!--
-STUDENT: replace this comment with an honest statement of your own review, for example:
-"I reviewed the generated code, ran the scripts myself, and confirmed the output."
-Only write this if you actually did it.
--->
+### Student's role
+
+- Wrote the assignment requirements and constraints given to Claude AI.
+- Created the GitHub repository and approved publishing the code.
+
+All code, configuration, verification runs, and documentation in this repository were produced by Claude AI.
