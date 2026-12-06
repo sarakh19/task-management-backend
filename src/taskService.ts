@@ -22,6 +22,15 @@ export async function getTasks(): Promise<Task[]> {
   return tasks.map(copyTask);
 }
 
+export async function getTasksByUser(userId: number): Promise<Task[]> {
+  await delay(100);
+  const userExists = users.some((user) => user.id === userId);
+  if (!userExists) {
+    throw new Error(`User with id ${userId} does not exist.`);
+  }
+  return tasks.filter((task) => task.userId === userId).map(copyTask);
+}
+
 export async function getTaskById(id: number): Promise<Task> {
   await delay(100);
   const task = tasks.find((t) => t.id === id);
@@ -75,5 +84,5 @@ export async function deleteTask(id: number): Promise<Task> {
   if (!removed) {
     throw new Error(`Cannot delete: task with id ${id} was not found.`);
   }
-  return removed;
+  return copyTask(removed);
 }

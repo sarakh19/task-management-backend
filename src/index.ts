@@ -6,6 +6,7 @@ import {
   deleteTask,
   getTaskById,
   getTasks,
+  getTasksByUser,
 } from "./taskService.js";
 import type { Task } from "./types.js";
 
@@ -57,6 +58,14 @@ async function main(): Promise<void> {
   await runStep("Get existing task (id 1)", () => getTaskById(1), formatTask);
 
   await runStep("Get missing task (id 999)", () => getTaskById(999), formatTask);
+
+  await runStep("Get tasks of user 1", () => getTasksByUser(1), (list) =>
+    `${list.length} tasks\n${list.map((t) => `   - ${formatTask(t)}`).join("\n")}`,
+  );
+
+  await runStep("Get tasks of a missing user (id 99)", () => getTasksByUser(99), (list) =>
+    `${list.length} tasks`,
+  );
 
   await runStep("Complete task (id 2)", () => completeTask(2), formatTask);
 

@@ -1,5 +1,7 @@
 # Task Management Backend (Node.js + TypeScript + ESM)
 
+[![CI](https://github.com/sarakh19/task-management-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/sarakh19/task-management-backend/actions/workflows/ci.yml)
+
 A simple task management backend for learning. It shows how to use TypeScript interfaces, ES Modules, and asynchronous operations with Promises and `async/await`, and how to handle both success and failure cases.
 
 The data is stored **in memory** (there is no database), and the program runs as a command-line demo. It has no HTTP server.
@@ -40,6 +42,9 @@ task-management-backend/
 │   ├── data.ts          # In-memory sample users and tasks
 │   ├── taskService.ts   # Async task operations
 │   └── index.ts         # Demo: runs success and failure cases
+├── test/
+│   └── taskService.test.ts  # Automated tests (node:test)
+├── .github/workflows/ci.yml # CI: typecheck, test, build
 ├── dist/                # Compiled JavaScript (generated, not committed)
 ├── package.json
 ├── tsconfig.json
@@ -66,6 +71,7 @@ npm install
 | `npm run dev` | `tsx watch src/index.ts` | Runs the TypeScript source directly and reruns it when a file changes |
 | `npm run typecheck` | `tsc --noEmit` | Checks types without writing any output files |
 | `npm run build` | `tsc` | Compiles `src/` into JavaScript in `dist/` |
+| `npm test` | `node --import tsx --test` | Runs the automated tests for every operation (success and failure) |
 | `npm start` | `node dist/index.js` | Runs the compiled JavaScript (run `build` first) |
 
 ---
@@ -112,6 +118,7 @@ All operations are in `src/taskService.ts`. Each one is an `async` function that
 | Function | Returns | Fails (rejects) when |
 |----------|---------|----------------------|
 | `getTasks()` | `Promise<Task[]>` | does not fail |
+| `getTasksByUser(userId)` | `Promise<Task[]>` | the user does not exist |
 | `getTaskById(id)` | `Promise<Task>` | no task has this id |
 | `createTask({ title, userId })` | `Promise<Task>` | the title is empty or only spaces, or the user does not exist |
 | `completeTask(id)` | `Promise<Task>` | no task has this id |
@@ -136,6 +143,11 @@ This is the output of `npm start`:
 ❌ FAILURE | Create a task with an empty title: Task title must not be empty.
 ✅ SUCCESS | Get existing task (id 1): #1 "Learn TypeScript interfaces" [pending] (userId: 1)
 ❌ FAILURE | Get missing task (id 999): Task with id 999 was not found.
+✅ SUCCESS | Get tasks of user 1: 3 tasks
+   - #1 "Learn TypeScript interfaces" [pending] (userId: 1)
+   - #3 "Read about ESM modules" [done] (userId: 1)
+   - #4 "Write the README" [pending] (userId: 1)
+❌ FAILURE | Get tasks of a missing user (id 99): User with id 99 does not exist.
 ✅ SUCCESS | Complete task (id 2): #2 "Practice async/await" [done] (userId: 2)
 ❌ FAILURE | Complete missing task (id 999): Cannot complete: task with id 999 was not found.
 ✅ SUCCESS | Delete task (id 3): #3 "Read about ESM modules" [done] (userId: 1)
@@ -172,7 +184,9 @@ These commands were run on the project (Windows 10, Node.js v24.18.0, npm 11.16.
 | `npm start` | Ran; printed the output shown above, exit code 0 |
 | `npm run dev` | Started and printed the same demo output |
 
-The project has no automated unit tests. The demo in `src/index.ts` checks the success and failure cases by hand.
+| `npm test` | 10 tests passed, 0 failed |
+
+The automated tests in `test/taskService.test.ts` check every operation, both success and failure. GitHub Actions runs typecheck, tests and build on every push.
 
 ---
 
